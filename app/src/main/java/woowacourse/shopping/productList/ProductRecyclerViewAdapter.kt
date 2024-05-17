@@ -32,7 +32,8 @@ class ProductRecyclerViewAdapter(
 
     fun updateData(newData: List<Product>) {
         this.values = newData
-        notifyDataSetChanged()
+//        notifyDataSetChanged()
+        notifyItemRangeInserted(newData.size - 20,newData.size)
     }
 
 
