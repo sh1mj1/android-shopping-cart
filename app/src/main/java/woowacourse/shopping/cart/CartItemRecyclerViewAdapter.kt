@@ -35,12 +35,14 @@ class CartItemRecyclerViewAdapter(
     override fun getItemCount(): Int = values.size.coerceAtMost(COUNT_PER_PAGE)
 
     fun updateData(newData: List<Product>) {
+        val oldSize = values.size
         this.values = newData
 
         if (newData.isEmpty()) {
-            notifyItemRemoved(0)
+            notifyItemRangeRemoved(0, oldSize)
             return
         }
+
         notifyItemRangeChanged(0, itemCount)
     }
 
